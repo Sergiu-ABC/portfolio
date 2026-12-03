@@ -18,7 +18,7 @@ export const site = {
   url: 'https://www.sergiuborca.dev',
   title: 'Sergiu-Andrei Borca · Software developer',
   description:
-    'Sergiu-Andrei Borca, Computer Science student at UTCN in Cluj-Napoca. Java back ends, Flutter apps and FPGA projects. Available for summer 2027 software internships.',
+    'Sergiu-Andrei Borca, Computer Science student at UTCN in Cluj-Napoca. Java back ends, Flutter apps, a Godot multiplayer game and FPGA projects. Available for summer 2027 software internships.',
   email: 'sergiuborca30b@gmail.com',
   github: 'https://github.com/Sergiu-ABC',
   linkedin: 'https://www.linkedin.com/in/sergiu-borca-519220315/',
@@ -247,9 +247,23 @@ export const washer = {
 };
 
 export const coursework = {
-  title: 'Coursework',
-  intro: 'Smaller Java projects from university.',
+  title: 'More projects',
+  intro: 'Side projects and smaller Java projects from university.',
   items: [
+    {
+      name: 'PFP: Online Auto-Battler',
+      date: 'Nov 2026',
+      line: 'A 3D auto-battler in Godot 4 with 14 original creature families, a dedicated multi-room UDP server for Linux, balance simulations over 120 seeds and input-driven end-to-end tests.',
+      tags: ['Godot 4', 'GDScript', 'UDP', 'Node.js'],
+      href: 'https://github.com/Sergiu-ABC/pfp',
+    },
+    {
+      name: 'Trading Research Backtester',
+      date: 'Nov 2026',
+      line: 'A backtester with a cost-aware simulated broker, risk limits, walk-forward tuning and a multiple-testing luck check; it rejected the strategies that lost money after costs. 115 tests.',
+      tags: ['Python', 'SQLite', 'pytest'],
+      href: 'https://github.com/Sergiu-ABC/trading-backtester',
+    },
     {
       name: 'Queue Management Simulator',
       date: 'Mar 2026',
@@ -271,10 +285,11 @@ export const about = {
   title: 'About',
   paragraphs: [
     'I’m Sergiu, a Computer Science student at the Technical University of Cluj-Napoca. I like taking a project all the way: the tests, the store listing, the page that explains it.',
-    'My projects span Flutter apps, Java services and an FPGA controller. I’m looking for a summer 2027 software internship to contribute to an engineering team and learn from experienced developers.',
+    'My projects span Flutter apps, Java services, an online game in Godot, a trading research backtester and an FPGA controller. In October 2026 I placed 95th globally at the Cloudflight Coding Contest.',
+    'I’m looking for a summer 2027 software internship to contribute to an engineering team and learn from experienced developers.',
   ],
   stackTitle: 'Stack',
-  stack: ['Java', 'C', 'C++', 'SQL / PostgreSQL', 'Flutter / Dart', 'PHP', 'HTML / CSS', 'VHDL'],
+  stack: ['Java', 'Python', 'C', 'C++', 'SQL / PostgreSQL', 'Flutter / Dart', 'Godot / GDScript', 'PHP', 'HTML / CSS', 'VHDL'],
 };
 
 export const contact = {
