@@ -54,7 +54,8 @@ A student developer who takes projects all the way to shipping, and sells the wo
   - 30 playstyle archetypes; 29 JUnit tests; GitHub Actions CI.
 - **Washing Machine Controller:**
   - VHDL on a Nexys A7 FPGA: a 12-state FSM with a manual mode and 5 automatic programs.
-- **Coursework:** Queue Management Simulator and Task Management Suite (Java).
+- **PFP** and **Trading Research Backtester:** full entries (`ProjectEntry`), facts from their public READMEs.
+- **University projects:** Queue Management Simulator and Task Management Suite (Java), smaller entries on a hollow node.
 - **Excluded:** Tutor-Connect and Arduino must not appear.
 
 ## Brand Commitments
@@ -68,6 +69,10 @@ A student developer who takes projects all the way to shipping, and sells the wo
 ## Evidence on Hand
 
 - Six Direction screenshots from `github.com/Sergiu-ABC/direction-showcase/assets/screenshots`: 01_profile, 02_path, 03_home, 04_day_plan, 05_energy_map, 06_rest_days.
+- PFP screenshots from the game's own test captures (`D:/PFP/docs/evidence`, 26 Nov to 9 Dec 2026).
+- Backtester screenshots from its local dashboard: simulated results, no account data.
+- Queue simulator and task suite screenshots: the real apps, run with sample input.
+- Vitaly dashboard screenshots: the real dashboard on made-up sample players, labelled as such on the page.
 - Vitaly's README: the architecture flow, command list and engineering decisions.
 - The washing machine repo's README and `AUTO_ROM.vhd`: the stage sequence and the 5 programs' values.
 - The CV is `public/Sergiu-Andrei-Borca-CV.pdf` (updated by the owner, no phone number). An older version lives in `_private/`, which is gitignored and never published.

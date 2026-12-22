@@ -76,6 +76,7 @@ export function Tags({ tags, label }: { tags: string[]; label: string }) {
 }
 
 export function EngineeringNotes({ notes }: { notes: { label: string; text: string }[] }) {
+  if (notes.length === 0) return null;
   return (
     <dl className="engineering-notes">
       {notes.map((note) => (

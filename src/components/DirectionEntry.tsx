@@ -35,7 +35,7 @@ export function DirectionEntry() {
           </div>
 
           <EngineeringNotes notes={direction.engineering} />
-          <ScreenshotGallery screens={direction.screens} />
+          <ScreenshotGallery gallery={direction.gallery} title={direction.title} />
         </div>
       </div>
     </section>

@@ -1,14 +1,15 @@
 import { About } from './components/About';
 import { Contact } from './components/Contact';
-import { Coursework } from './components/Coursework';
 import { DirectionEntry } from './components/DirectionEntry';
 import { Hero } from './components/Hero';
 import { KitBand } from './components/KitBand';
 import { Spine, useLogRef } from './components/motion';
+import { ProjectEntry } from './components/ProjectEntry';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { VitalyEntry } from './components/VitalyEntry';
 import { WasherEntry } from './components/WasherEntry';
+import { backtester, pfp, queueSimulator, taskSuite } from './content';
 
 export default function App({ productPage = false }: { productPage?: boolean }) {
   const logRef = useLogRef();
@@ -27,10 +28,13 @@ export default function App({ productPage = false }: { productPage?: boolean }) 
             <Spine target={logRef} />
             <Hero />
             <DirectionEntry />
+            <ProjectEntry project={pfp} />
             <VitalyEntry />
+            <ProjectEntry project={backtester} />
             <WasherEntry />
             <KitBand />
-            <Coursework />
+            <ProjectEntry project={queueSimulator} />
+            <ProjectEntry project={taskSuite} />
             <About />
             <Contact />
           </>

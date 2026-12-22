@@ -96,3 +96,41 @@
     .hero .log-index { display: none; }
   }
 }
+
+/* Wide screenshots: desktop apps, dashboards and the game. */
+@layer components {
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1rem clamp(1rem, 2vw, 1.75rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .shot-lead { grid-column: 1 / -1; }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .image-dialog-wide { max-width: min(80rem, calc(100vw - 2rem)); }
+  .image-dialog-wide figure img { max-height: 66dvh; }
+
+  @media (max-width: 767px) {
+    .shots {
+      display: flex;
+      gap: .75rem;
+      margin-right: calc(-1 * var(--gutter-r));
+      padding: 0 var(--gutter-r) .5rem 0;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+    }
+    .shot { flex: 0 0 84%; scroll-snap-align: start; }
+  }
+}

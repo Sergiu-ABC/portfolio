@@ -13,7 +13,7 @@ export const FIXTURES: { id: FixtureName; label: string }[] = [
   { id: 'one', label: 'One' },
 ];
 
-const { site, hero, kit, direction, vitaly, washer, coursework, about, contact, logIndex } = content;
+const { site, hero, kit, direction, vitaly, washer, pfp, backtester, queueSimulator, taskSuite, about, contact, logIndex } = content;
 
 function replace<T>(list: T[], items: T[]) {
   list.splice(0, list.length, ...items);
@@ -30,8 +30,8 @@ function worst() {
     'Computer Science student at the Technical University of Cluj-Napoca. I build Flutter apps for Android, iOS and the web, Java back ends with Javalin and Spring Boot, and the tooling I use to test them properly and see them through to a release in the store.';
   replace(logIndex, [
     ...logIndex,
-    { date: 'Mar 2026', name: 'Polynomial Calculator with Regular-Expression Parsing', status: 'Coursework', proof: '1,284 test cases', href: '#coursework' },
-    { date: 'Mar 2026', name: 'Queue Management Simulator', status: 'Coursework, Fundamental Programming Techniques', proof: '64 threads', href: '#coursework' },
+    { date: 'Mar 2026', name: 'Polynomial Calculator with Regular-Expression Parsing', status: 'Coursework', proof: '1,284 test cases', href: '#queue-simulator' },
+    { date: 'Mar 2026', name: 'Queue Management Simulator', status: 'Coursework, Fundamental Programming Techniques', proof: '64 threads', href: '#queue-simulator' },
   ]);
   logIndex[1].status = 'Closed testing on Google Play, open beta next';
   logIndex[1].proof = '1,284 tests incl. 212 golden screenshots';
@@ -70,17 +70,10 @@ function worst() {
   washer.title = 'Washing Machine Controller on a Nexys A7 FPGA';
   washer.programs[3] = { ...washer.programs[3], label: '40 °C, 1000 rpm, prewash and extra rinse' };
 
-  replace(coursework.items, [
-    ...coursework.items,
-    {
-      name: 'Polynomial Calculator with Regular-Expression Parsing and JUnit Tests',
-      date: 'Mar 2026',
-      line: 'Parses polynomials typed as text, then adds, subtracts, multiplies, divides, differentiates and integrates them, with a Swing interface and a test for every operation.',
-      tags: ['Java', 'Swing', 'Regex', 'JUnit 5', 'Maven', 'MVC'],
-      href: 'https://github.com/Sergiu-ABC',
-    },
-    { name: 'Orders Management', date: 'May 2026', line: 'A layered Java app over PostgreSQL.', tags: ['Java'], href: 'https://github.com/Sergiu-ABC' },
-  ]);
+  queueSimulator.title = 'Polynomial Calculator with Regular-Expression Parsing and JUnit Tests';
+  replace(queueSimulator.tags, [...queueSimulator.tags, 'Regex', 'JUnit 5', 'MVC', 'GitHub Actions']);
+  backtester.status = 'Research tool, connected to a practice account, no live trading';
+  replace(pfp.gallery.screens, pfp.gallery.screens.slice(0, 4));
 
   replace(about.stack, [...about.stack, 'Spring Boot', 'PostgreSQL 16', 'GitHub Actions CI/CD', 'Docker', 'Linux', 'Git', 'Figma', 'Kotlin']);
   contact.line =
@@ -95,11 +88,14 @@ function empty() {
   kit.version = '';
   replace(kit.inside, []);
   replace(direction.features, []);
-  replace(direction.screens, []);
+  replace(direction.gallery.screens, []);
   replace(vitaly.commands, []);
   replace(vitaly.tags, []);
   replace(washer.tags, []);
-  replace(coursework.items, []);
+  for (const project of [pfp, backtester, queueSimulator, taskSuite]) {
+    for (const list of [project.features, project.facts, project.tags, project.engineering, project.gallery.screens]) list.length = 0;
+  }
+  replace(vitaly.gallery.screens, []);
   replace(about.stack, []);
 }
 
@@ -110,7 +106,7 @@ function one() {
   replace(kit.inside, kit.inside.slice(0, 1));
   replace(direction.features, direction.features.slice(0, 1));
   replace(direction.facts, direction.facts.slice(0, 1));
-  replace(direction.screens, direction.screens.slice(0, 1));
+  replace(direction.gallery.screens, direction.gallery.screens.slice(0, 1));
   replace(direction.links, direction.links.slice(0, 1));
   replace(vitaly.highlights, vitaly.highlights.slice(0, 1));
   replace(vitaly.commands, vitaly.commands.slice(0, 1));
@@ -118,8 +114,10 @@ function one() {
   replace(vitaly.facts, vitaly.facts.slice(0, 1));
   replace(washer.facts, washer.facts.slice(0, 1));
   replace(washer.tags, washer.tags.slice(0, 1));
-  replace(coursework.items, coursework.items.slice(0, 1));
-  replace(coursework.items[0].tags, coursework.items[0].tags.slice(0, 1));
+  for (const project of [pfp, backtester, queueSimulator, taskSuite]) {
+    for (const list of [project.features, project.facts, project.tags, project.engineering, project.gallery.screens]) list.length = 1;
+  }
+  replace(vitaly.gallery.screens, vitaly.gallery.screens.slice(0, 1));
   replace(about.paragraphs, about.paragraphs.slice(0, 1));
   replace(about.stack, about.stack.slice(0, 1));
 }

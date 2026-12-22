@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { vitaly } from '../content';
 import { ArrowRight } from './Icons';
+import { ScreenshotGallery } from './ScreenshotGallery';
 import { ButtonLink, EngineeringNotes, EntryHeader, FactList, Tags } from './ui';
 
 // Lets a long class name wrap between its words (FaceitApiClient -> Faceit|Api|Client).
@@ -125,6 +126,8 @@ export function VitalyEntry() {
               Two front ends in one process. Both share one FACEIT client, one response cache and one SQLite leaderboard.
             </figcaption>
           </figure>
+
+          <ScreenshotGallery gallery={vitaly.gallery} title={vitaly.title} />
         </div>
       </div>
     </section>

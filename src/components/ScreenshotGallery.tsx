@@ -1,8 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Screen } from '../content';
+import type { Gallery, Screen } from '../content';
 import { Stagger, staggerIndex } from './motion';
 
-export function ScreenshotGallery({ screens }: { screens: Screen[] }) {
+// Phone screens ship at 360 and 720px wide, 9:16. Wide ones ship at 720px and
+// at full size, which is up to 1440px and differs per screenshot.
+function sources(dir: string, screen: Screen) {
+  const base = `/images/${dir}/${screen.src}`;
+  if (!screen.full) {
+    return {
+      small: `${base}-360.webp`, large: `${base}-720.webp`,
+      srcSet: `${base}-360.webp 360w, ${base}-720.webp 720w`,
+      width: 720, height: 1280,
+    };
+  }
+  const [width, height] = screen.full;
+  return {
+    small: `${base}-720.webp`, large: `${base}-full.webp`,
+    srcSet: `${base}-720.webp 720w, ${base}-full.webp ${width}w`,
+    width, height,
+  };
+}
+
+export function ScreenshotGallery({ gallery, title }: { gallery: Gallery; title: string }) {
+  const { dir, screens, note } = gallery;
   const [selected, setSelected] = useState(0);
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -23,6 +43,10 @@ export function ScreenshotGallery({ screens }: { screens: Screen[] }) {
 
   if (!screens.length) return null;
   const screen = screens[selected];
+  const large = sources(dir, screen);
+  const wide = Boolean(screens[0].full);
+  // An odd number of wide screens leads with one across the full row.
+  const lead = wide && screens.length % 2 === 1;
 
   function close() {
     setOpen(false);
@@ -30,26 +54,34 @@ export function ScreenshotGallery({ screens }: { screens: Screen[] }) {
 
   return (
     <>
-      <p className="gallery-hint">Select a screen to enlarge it.</p>
-      <Stagger className="screens" aria-label="Direction screenshots">
-        {screens.map((s, i) => (
-          <li key={s.src} className="screen" style={staggerIndex(i)}>
-            <button type="button" className="screen-zoom" aria-label={`Enlarge screenshot ${i + 1}: ${s.alt}`} aria-haspopup="dialog"
-              onClick={(event) => {
-                trigger.current = event.currentTarget;
-                setSelected(i);
-                setOpen(true);
-              }}>
-              <img src={`/images/direction/${s.src}-360.webp`}
-                srcSet={`/images/direction/${s.src}-360.webp 360w, /images/direction/${s.src}-720.webp 720w`}
-                sizes="(min-width: 1024px) 200px, 46vw" width={360} height={640}
-                alt={s.alt} loading="lazy" decoding="async" />
-              <span className="screen-zoom-label" aria-hidden="true">Enlarge ↗</span>
-            </button>
-          </li>
-        ))}
+      <p className="gallery-hint">
+        Select a screen to enlarge it.{note && ` ${note}`}
+      </p>
+      <Stagger className={wide ? 'shots' : 'screens'} aria-label={`${title} screenshots`}>
+        {screens.map((s, i) => {
+          const img = sources(dir, s);
+          const isLead = lead && i === 0;
+          return (
+            <li key={s.src} className={`${wide ? 'shot' : 'screen'}${isLead ? ' shot-lead' : ''}`} style={staggerIndex(i)}>
+              <button type="button" className="screen-zoom" aria-label={`Enlarge screenshot ${i + 1}: ${s.alt}`} aria-haspopup="dialog"
+                onClick={(event) => {
+                  trigger.current = event.currentTarget;
+                  setSelected(i);
+                  setOpen(true);
+                }}>
+                <img src={img.small} srcSet={img.srcSet}
+                  sizes={wide
+                    ? (isLead ? '(min-width: 768px) 90vw, 84vw' : '(min-width: 768px) 45vw, 84vw')
+                    : '(min-width: 1024px) 200px, 46vw'}
+                  width={img.width} height={img.height}
+                  alt={s.alt} loading="lazy" decoding="async" />
+                <span className="screen-zoom-label" aria-hidden="true">{s.caption ? `${s.caption} ↗` : 'Enlarge ↗'}</span>
+              </button>
+            </li>
+          );
+        })}
       </Stagger>
-      <dialog ref={dialog} className="image-dialog" aria-label="Direction screenshot viewer"
+      <dialog ref={dialog} className={`image-dialog${wide ? ' image-dialog-wide' : ''}`} aria-label={`${title} screenshot viewer`}
         onCancel={(event) => { event.preventDefault(); close(); }}
         onClick={(event) => { if (event.target === event.currentTarget) close(); }}
         onKeyDown={(event) => {
@@ -62,13 +94,13 @@ export function ScreenshotGallery({ screens }: { screens: Screen[] }) {
             <button type="button" className="gallery-control" onClick={close}>Close <span aria-hidden="true">×</span></button>
           </div>
           <figure>
-            <img src={`/images/direction/${screen.src}-720.webp`} width={720} height={1280} alt={screen.alt} />
+            <img src={large.large} width={large.width} height={large.height} alt={screen.alt} />
             <figcaption>{screen.alt}</figcaption>
           </figure>
-          <div className="image-dialog-nav">
+          {screens.length > 1 && <div className="image-dialog-nav">
             <button type="button" className="gallery-control" onClick={() => setSelected((i) => (i - 1 + screens.length) % screens.length)}>← Previous</button>
             <button type="button" className="gallery-control" onClick={() => setSelected((i) => (i + 1) % screens.length)}>Next →</button>
-          </div>
+          </div>}
         </div>}
       </dialog>
     </>
